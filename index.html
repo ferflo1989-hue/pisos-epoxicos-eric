@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Demo conceptual Pisos Epóxicos by Eric — superficies continuas residenciales, comerciales e industriales." />
+<meta name="theme-color" content="#11110f" />
+<title>Pisos Epóxicos by Eric — Superficies continuas</title>
+<style>
+:root{
+  --ink:#11110f;
+  --paper:#f0ede7;
+  --warm:#d8d0c4;
+  --stone:#b8b3aa;
+  --acid:#c5ff2c;
+  --line:rgba(255,255,255,.22);
+  --darkline:rgba(17,17,15,.18);
+  --serif: Georgia,'Times New Roman',serif;
+  --sans: Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;font-family:var(--sans);background:var(--ink);color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--acid);color:var(--ink)}
+
+/* fixed navigation */
+.header{position:fixed;z-index:80;top:0;left:0;right:0;padding:18px 3.3vw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:.35s ease;color:white}
+.header.solid{background:rgba(13,13,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;text-transform:uppercase;line-height:.82;letter-spacing:-.045em;font-size:17px}
+.brand small{display:block;font-size:7px;letter-spacing:.26em;font-weight:600;margin-top:8px;opacity:.75}
+.main-nav{display:flex;align-items:center;gap:2vw;text-transform:uppercase;font-size:10px;letter-spacing:.13em}
+.main-nav>a,.nav-drop>button{position:relative;padding:8px 0;background:none;border:0;color:inherit;text-transform:uppercase;font-size:10px;letter-spacing:.13em}
+.main-nav>a:after,.nav-drop>button:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:currentColor;transition:.25s}
+.main-nav>a:hover:after,.nav-drop>button:hover:after{right:0}
+.header-tools{justify-self:end;display:flex;align-items:center;gap:8px}
+.icon-link,.menu-btn{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;font-size:10px}
+.menu-btn{display:none}
+
+/* mega dropdown */
+.nav-drop{position:relative}
+.mega{position:fixed;top:73px;left:3vw;right:3vw;background:#f1eee7;color:var(--ink);padding:32px;display:grid;grid-template-columns:.7fr 1.3fr 1fr;gap:4vw;box-shadow:0 22px 70px #0004;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.22s ease}
+.nav-drop:hover .mega,.nav-drop:focus-within .mega{opacity:1;transform:none;pointer-events:auto}
+.mega-label{font:400 34px/1 var(--serif);letter-spacing:-.04em}
+.mega-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.mega-list a{border-bottom:1px solid var(--darkline);padding:10px 0;font-size:13px}
+.mega-note{font-size:12px;line-height:1.6;color:#5d5c56}
+
+/* side chapter menu */
+.side-nav{position:fixed;z-index:55;left:22px;top:50%;transform:translateY(-50%);display:grid;gap:9px}
+.side-nav a{display:flex;align-items:center;gap:9px;color:#fff;font-size:8px;text-transform:uppercase;letter-spacing:.12em;opacity:.42;transition:.25s;mix-blend-mode:difference}
+.side-nav a:before{content:"";width:13px;height:1px;background:currentColor;transition:.25s}
+.side-nav a.active,.side-nav a:hover{opacity:1}.side-nav a.active:before{width:28px}
+
+/* fullscreen scenes */
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:#141412}
+.scene-media{position:absolute;inset:-4%;will-change:transform}
+.scene-media img{filter:saturate(.74) contrast(1.02)}
+.scene-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,6,.72),rgba(7,7,6,.18) 58%,rgba(7,7,6,.12)),linear-gradient(0deg,rgba(0,0,0,.48),transparent 40%)}
+.scene-content{position:relative;z-index:4;min-height:100svh;padding:13vh 8vw 7vh;display:flex;align-items:center}
+.scene-content.right{justify-content:flex-end}
+.scene-card{width:min(680px,52vw);padding:34px 0;color:#fff}
+.scene-content.right .scene-card{width:min(600px,45vw)}
+.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.22em;font-weight:700;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:34px;height:1px;background:currentColor}
+.scene h1{font:400 clamp(74px,10vw,166px)/.78 var(--serif);letter-spacing:-.075em;max-width:7ch;margin:24px 0 28px}
+.scene h2{font:400 clamp(58px,7.6vw,118px)/.86 var(--serif);letter-spacing:-.062em;max-width:9ch;margin:23px 0 24px}
+.scene h1 em,.scene h2 em{font-weight:400;font-style:italic;color:var(--acid)}
+.scene-card p{font-size:clamp(15px,1.15vw,18px);line-height:1.65;max-width:46ch;color:#f3f1eb}
+.scene-meta{margin-top:30px;display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.scene-meta span{font-size:9px;text-transform:uppercase;letter-spacing:.15em;line-height:1.5}
+.scene-no{position:absolute;z-index:4;right:3.5vw;bottom:28px;font:400 26px/1 var(--serif)}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:grid;place-items:center;gap:7px;font-size:8px;text-transform:uppercase;letter-spacing:.18em}.scrollcue i{height:32px;width:1px;background:#fff;animation:cue 1.7s ease-in-out infinite}@keyframes cue{0%,100%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1)}}
+
+/* light scenes */
+.light{background:var(--paper);color:var(--ink)}
+.light .scene-overlay{background:linear-gradient(90deg,rgba(241,238,231,.15),rgba(241,238,231,.1))}
+.light .scene-card{color:var(--ink);background:rgba(240,237,231,.88);padding:48px 48px 44px;backdrop-filter:blur(6px)}
+.light .scene-card p{color:#383933}
+.light .scene-meta{border-color:var(--darkline)}
+
+/* statement */
+.statement{min-height:100svh;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr 1.4fr;gap:7vw;align-items:center;padding:12vh 8vw}
+.statement aside{align-self:start;font-size:9px;text-transform:uppercase;letter-spacing:.18em}
+.statement h2{font:400 clamp(62px,8.4vw,136px)/.88 var(--serif);letter-spacing:-.07em;max-width:9ch}.statement h2 em{font-style:italic;font-weight:400;color:#776854}
+.statement-copy{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:20px}.statement-copy p{font-size:16px;line-height:1.75}.statement-copy p:last-child{color:#6a6861}
+
+/* colors */
+.colors{background:#d7d0c6;color:var(--ink);padding:11vh 5vw 9vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:36px}.section-top h2{font:400 clamp(58px,7.5vw,116px)/.88 var(--serif);letter-spacing:-.065em}.section-top p{max-width:35ch;line-height:1.6;color:#55534f;font-size:14px}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--darkline);border-left:1px solid var(--darkline)}
+.swatch{aspect-ratio:1;position:relative;overflow:hidden;border-right:1px solid var(--darkline);border-bottom:1px solid var(--darkline);display:flex;align-items:flex-end;padding:14px}
+.swatch:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff3,transparent 32%,#0002),radial-gradient(circle at 22% 18%,#fff5,transparent 20%)}
+.swatch b{position:relative;z-index:2;font-size:9px;text-transform:uppercase;letter-spacing:.15em;background:#f2eee5df;padding:7px 8px}.s1{background:#d8d6cf}.s2{background:#64635f}.s3{background:#1d2020}.s4{background:#86725e}.s5{background:#b9b5a5}.s6{background:#856f59}
+
+/* systems */
+.systems{background:#11110f;color:#fff;padding:11vh 6vw 10vh;min-height:100svh;display:grid;align-content:center}
+.systems h2{font:400 clamp(55px,7vw,110px)/.9 var(--serif);letter-spacing:-.06em;margin-bottom:35px;max-width:9ch}
+.system-list{border-top:1px solid var(--line)}
+.system-row{display:grid;grid-template-columns:60px 1.2fr 1fr 90px;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:.22s}
+.system-row:hover{padding-left:12px;background:#ffffff06}
+.system-row span:first-child{font-size:9px;letter-spacing:.12em}.system-row h3{font:400 clamp(24px,3vw,42px)/1 var(--serif)}.system-row p{font-size:12px;line-height:1.5;color:#bbb}.system-row i{font-style:normal;text-align:right;color:var(--acid)}
+
+/* contact */
+.contact{background:var(--paper);color:var(--ink);min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.contact-visual{min-height:100svh;position:relative}.contact-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0008,transparent 55%)}
+.contact-copy{padding:12vh 7vw;display:flex;flex-direction:column;justify-content:center}
+.contact h2{font:400 clamp(54px,7vw,104px)/.9 var(--serif);letter-spacing:-.06em;margin:20px 0 22px}.contact h2 em{font-weight:400;color:#715b46}
+.contact p{line-height:1.65;max-width:42ch;color:#56544f}
+.form{margin-top:35px;display:grid;gap:18px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px}.field label{font-size:9px;text-transform:uppercase;letter-spacing:.15em}.field input,.field textarea,.field select{border:0;border-bottom:1px solid #7d7a72;background:transparent;padding:11px 0;border-radius:0;color:var(--ink);outline:none}.field textarea{min-height:85px;resize:vertical}.submit{border:0;background:var(--ink);color:white;padding:17px 18px;display:flex;justify-content:space-between;text-transform:uppercase;font-size:10px;letter-spacing:.13em}.submit:hover{background:#2a2a26}.form-note{font-size:11px;color:#76736b}
+
+/* footer */
+footer{background:#0b0b0a;color:#eae8e2;padding:55px 6vw 25px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:5vw}.footer-brand{font:400 42px/1 var(--serif);letter-spacing:-.04em}.footer-col h4{font-size:9px;text-transform:uppercase;letter-spacing:.16em;margin:0 0 16px;color:#8d8d88}.footer-col{display:grid;align-content:start;gap:8px}.footer-col a,.footer-col span{font-size:12px;color:#d0cec8}.footer-bottom{margin-top:55px;padding-top:16px;border-top:1px solid #ffffff24;display:flex;justify-content:space-between;gap:20px;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#8d8d88}
+
+/* overlay menu mobile */
+.mobile-menu{position:fixed;inset:0;background:#11110f;z-index:70;padding:100px 7vw 40px;display:grid;align-content:start;gap:16px}.mobile-menu[hidden]{display:none}.mobile-menu a{font:400 42px/1 var(--serif);border-bottom:1px solid var(--line);padding:10px 0}
+
+/* reveal motion */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .main-nav{display:none}.menu-btn{display:grid}.side-nav{display:none}.header{grid-template-columns:1fr auto}.header-tools{grid-column:2}.scene-content,.scene-content.right{justify-content:flex-start;padding:15vh 7vw 7vh;align-items:flex-end}.scene-card,.scene-content.right .scene-card{width:min(720px,88vw)}.light .scene-card{padding:28px}.statement{grid-template-columns:1fr;padding:12vh 7vw}.statement-copy{grid-column:1}.swatches{grid-template-columns:repeat(3,1fr)}.system-row{grid-template-columns:42px 1fr 70px}.system-row p{display:none}.contact{grid-template-columns:1fr}.contact-visual{min-height:55vh}.contact-copy{padding:9vh 7vw}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.mega{display:none}}
+@media(max-width:650px){
+  .header{padding:14px 5vw}.brand{font-size:14px}.icon-link{display:none}.scene{min-height:100svh}.scene-content{padding:13vh 6vw 6vh}.scene h1{font-size:clamp(58px,19vw,92px)}.scene h2{font-size:clamp(48px,15vw,76px)}.scene-card p{font-size:14px}.scene-meta{gap:15px}.scene-no{right:6vw}.statement{min-height:auto;padding:90px 6vw}.statement h2{font-size:clamp(52px,16vw,82px)}.statement-copy{grid-template-columns:1fr;gap:20px}.colors{padding:90px 6vw;min-height:auto}.section-top{display:block}.section-top p{margin-top:20px}.swatches{grid-template-columns:repeat(2,1fr)}.systems{padding:90px 6vw;min-height:auto}.system-row{grid-template-columns:34px 1fr 35px}.contact-copy{padding:80px 6vw}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-bottom{flex-direction:column}.scrollcue{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.scrollcue i{animation:none}}
+</style>
+</head>
+<body>
+<header class="header" id="header">
+  <a class="brand" href="#inicio">PISOS EPÓXICOS<small>BY ERIC</small></a>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a href="#superficies">Superficies</a>
+    <a href="#inspiracion">Inspiración</a>
+    <a href="#colores">Colores</a>
+    <div class="nav-drop"><button type="button">Sistemas</button><div class="mega">
+      <div class="mega-label">Sistemas epóxicos<br>para cada espacio.</div>
+      <div class="mega-list"><a href="#sistemas">Autonivelante</a><a href="#sistemas">Antiderrapante</a><a href="#sistemas">Flake decorativo</a><a href="#sistemas">Cuarzo</a><a href="#sistemas">Mortero epóxico</a><a href="#sistemas">Alto espesor</a></div>
+      <div class="mega-note">El sistema final depende del soporte, tránsito, humedad, preparación, acabado y ficha técnica del fabricante. Demo conceptual.</div>
+    </div></div>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="header-tools"><a class="icon-link" href="#contacto" aria-label="Cotizar">↗</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Abrir menú">☰</button></div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden><a href="#superficies">Superficies</a><a href="#inspiracion">Inspiración</a><a href="#colores">Colores</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div>
+
+<nav class="side-nav" aria-label="Capítulos">
+  <a href="#inicio" data-target="inicio" class="active">01</a><a href="#superficies" data-target="superficies">02</a><a href="#residencial" data-target="residencial">03</a><a href="#comercial" data-target="comercial">04</a><a href="#garage" data-target="garage">05</a><a href="#industrial" data-target="industrial">06</a><a href="#decorativo" data-target="decorativo">07</a>
+</nav>
+
+<main>
+<section class="scene" id="inicio" data-chapter="inicio">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1758448500717-2e4bcd79108b?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Espacio industrial contemporáneo con superficie continua"></div><div class="scene-overlay"></div>
+  <div class="scene-content"><div class="scene-card reveal"><div class="eyebrow">Superficies continuas · México</div><h1>El piso <em>cambia</em> todo.</h1><p>Pisos epóxicos diseñados para transformar espacios residenciales, comerciales e industriales con continuidad visual, resistencia y acabados personalizados.</p><div class="scene-meta"><span>Aplicación<br>profesional</span><span>Acabados<br>personalizados</span><span>Residencial · Comercial<br>Industrial</span></div></div></div>
+  <div class="scrollcue"><span>Descubre la superficie</span><i></i></div><div class="scene-no">01</div>
+</section>
+
+<section class="statement" id="superficies" data-chapter="superficies">
+  <aside>02 — Superficies</aside><div><h2>No es solo un recubrimiento. Es la <em>base visual</em> del espacio.</h2><div class="statement-copy"><p>Un sistema epóxico bien especificado puede unir estética, mantenimiento y desempeño en una sola superficie continua.</p><p>La propuesta de Eric parte del uso real del espacio: tránsito, soporte existente, preparación, color, textura y nivel de brillo.</p></div></div>
+</section>
+
+<section class="scene light" id="residencial" data-chapter="residencial">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1774021802726-6be306836635?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Interior residencial contemporáneo con piso continuo"></div><div class="scene-overlay"></div>
+  <div class="scene-content right"><div class="scene-card reveal"><div class="eyebrow">03 — Residencial</div><h2>Continuidad que hace sentir el espacio <em>más amplio.</em></h2><p>Acabados minerales, satinados o de alto brillo para interiores contemporáneos, terrazas cubiertas, estudios, cocinas y áreas sociales.</p><div class="scene-meta"><span>Textura<br>controlada</span><span>Color<br>personalizable</span><span>Lectura<br>continua</span></div></div></div><div class="scene-no">03</div>
+</section>
+
+<section class="scene" id="comercial" data-chapter="comercial">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1781967651630-e680c7bad016?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Espacio comercial con piso continuo"></div><div class="scene-overlay"></div>
+  <div class="scene-content"><div class="scene-card reveal"><div class="eyebrow">04 — Comercial</div><h2>Una superficie que también <em>comunica marca.</em></h2><p>Retail, showrooms, gimnasios, restaurantes y oficinas pueden integrar color, zonificación y acabado como parte de la experiencia del lugar.</p><div class="scene-meta"><span>Retail</span><span>Hospitality</span><span>Oficinas</span></div></div></div><div class="scene-no">04</div>
+</section>
+
+<section class="scene light" id="garage" data-chapter="garage">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1772300704502-410f0fbd43bb?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Garage con superficie continua"></div><div class="scene-overlay"></div>
+  <div class="scene-content right"><div class="scene-card reveal"><div class="eyebrow">05 — Garage</div><h2>Orden visual. Limpieza. <em>Carácter.</em></h2><p>Sistemas pensados para estacionamientos, garages privados y áreas vehiculares, con opciones señalizables y acabados adaptados al uso.</p><div class="scene-meta"><span>Garage</span><span>Estacionamiento</span><span>Señalización</span></div></div></div><div class="scene-no">05</div>
+</section>
+
+<section class="scene" id="industrial" data-chapter="industrial">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1772305595483-6b058aff40f9?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Nave industrial con piso continuo"></div><div class="scene-overlay"></div>
+  <div class="scene-content"><div class="scene-card reveal"><div class="eyebrow">06 — Industrial</div><h2>Desempeño que se ve <em>limpio.</em></h2><p>Naves, talleres y zonas de operación requieren una solución definida por soporte, tránsito, preparación y condiciones específicas del proyecto.</p><div class="scene-meta"><span>Alto tránsito</span><span>Áreas de operación</span><span>Especificación técnica</span></div></div></div><div class="scene-no">06</div>
+</section>
+
+<section class="scene light" id="decorativo" data-chapter="decorativo">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1768315168347-2d700f567893?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Superficie decorativa reflejante"></div><div class="scene-overlay"></div>
+  <div class="scene-content right"><div class="scene-card reveal"><div class="eyebrow">07 — Decorativo</div><h2>El material puede ser el <em>protagonista.</em></h2><p>Profundidad, reflejo, pigmentos, agregados y contraste para proyectos que buscan una superficie con una presencia visual mucho más marcada.</p><div class="scene-meta"><span>Metálicos</span><span>Flake</span><span>Especiales</span></div></div></div><div class="scene-no">07</div>
+</section>
+
+<section class="colors" id="colores">
+  <div class="section-top reveal"><div><div class="eyebrow" style="color:#111">08 — Colores</div><h2>Una paleta para cada espacio.</h2></div><p>Estas muestras son conceptuales para el demo. En una versión comercial se sustituirían por cartas reales del sistema y fabricante utilizado por Eric.</p></div>
+  <div class="swatches reveal"><div class="swatch s1"><b>Mineral 01</b></div><div class="swatch s2"><b>Graphite 02</b></div><div class="swatch s3"><b>Carbon 03</b></div><div class="swatch s4"><b>Terra 04</b></div><div class="swatch s5"><b>Sage 05</b></div><div class="swatch s6"><b>Oxide 06</b></div></div>
+</section>
+
+<section class="systems" id="sistemas">
+  <div class="eyebrow">09 — Sistemas</div><h2>Una solución distinta para cada uso.</h2>
+  <div class="system-list reveal">
+    <a href="#contacto" class="system-row"><span>01</span><h3>Autonivelante</h3><p>Superficie continua de lectura uniforme para interiores y áreas comerciales.</p><i>↗</i></a>
+    <a href="#contacto" class="system-row"><span>02</span><h3>Antiderrapante</h3><p>Configuración orientada a zonas que requieren mayor textura superficial.</p><i>↗</i></a>
+    <a href="#contacto" class="system-row"><span>03</span><h3>Flake decorativo</h3><p>Acabado visual con agregados y variación cromática.</p><i>↗</i></a>
+    <a href="#contacto" class="system-row"><span>04</span><h3>Cuarzo</h3><p>Textura y apariencia mineral para aplicaciones específicas.</p><i>↗</i></a>
+    <a href="#contacto" class="system-row"><span>05</span><h3>Alto espesor</h3><p>Solución a definir según soporte, operación y ficha técnica.</p><i>↗</i></a>
+  </div>
+</section>
+
+<section class="statement" id="inspiracion">
+  <aside>10 — Inspiración</aside><div><h2>Diseñamos la superficie pensando en <em>cómo se vive.</em></h2><div class="statement-copy"><p>La estética no se decide aislada del uso. Brillo, textura, color y continuidad se eligen para acompañar arquitectura, mobiliario, luz y operación.</p><p>Esta sección se convertiría en una biblioteca de proyectos reales cuando Eric aporte fotografías autorizadas de sus instalaciones.</p></div></div>
+</section>
+
+<section class="scene" id="proyectos">
+  <div class="scene-media"><img src="https://images.unsplash.com/photo-1758448500717-2e4bcd79108b?auto=format&fit=crop&fm=jpg&q=84&w=2200" alt="Referencia conceptual de proyecto"></div><div class="scene-overlay"></div>
+  <div class="scene-content"><div class="scene-card reveal"><div class="eyebrow">11 — Proyectos</div><h2>De la idea a una superficie <em>terminada.</em></h2><p>La versión comercial integraría proyectos reales con ubicación, uso, sistema aplicado, acabado y fotografías antes/después autorizadas.</p><div class="scene-meta"><span>Residencial</span><span>Comercial</span><span>Industrial</span></div></div></div><div class="scene-no">11</div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="contact-visual"><img src="https://images.unsplash.com/photo-1768315168347-2d700f567893?auto=format&fit=crop&fm=jpg&q=84&w=1800" alt="Detalle de superficie"></div>
+  <div class="contact-copy"><div class="eyebrow" style="color:#111">12 — Contacto</div><h2>Cuéntanos qué quieres <em>transformar.</em></h2><p>Comparte ubicación, uso del espacio y área aproximada. En la versión real, el formulario se conecta al correo de Eric y el acceso directo a WhatsApp.</p>
+    <form class="form" id="quoteForm"><div class="form-row"><div class="field"><label>Nombre</label><input required name="name" placeholder="Tu nombre"></div><div class="field"><label>Teléfono</label><input name="phone" inputmode="tel" placeholder="Tu teléfono"></div></div><div class="form-row"><div class="field"><label>Tipo de proyecto</label><select name="type"><option>Residencial</option><option>Comercial</option><option>Industrial</option><option>Garage</option><option>Otro</option></select></div><div class="field"><label>Área aproximada</label><input name="area" placeholder="Ej. 120 m²"></div></div><div class="field"><label>Cuéntanos del espacio</label><textarea name="message" placeholder="Ubicación, uso, acabado que imaginas..."></textarea></div><button class="submit" type="submit"><span>Solicitar diagnóstico</span><span>↗</span></button><output class="form-note" id="formOutput">Demo: formulario no conectado todavía.</output></form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-grid"><div class="footer-brand">Pisos Epóxicos<br>by Eric</div><div class="footer-col"><h4>Explora</h4><a href="#superficies">Superficies</a><a href="#inspiracion">Inspiración</a><a href="#colores">Colores</a><a href="#sistemas">Sistemas</a></div><div class="footer-col"><h4>Empresa</h4><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a><span>Preguntas frecuentes — próxima fase</span></div><div class="footer-col"><h4>Síguenos</h4><a href="#contacto" id="whatsappFooter">WhatsApp — por conectar</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram — por conectar</a></div></div>
+  <div class="footer-bottom"><span>Demo conceptual · Pisos Epóxicos by Eric · 2026</span><span>Fotografías de referencia para demo · sustituir por proyectos reales autorizados</span></div>
+</footer>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header=document.getElementById('header');addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>35),{passive:true});
+const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');btn.addEventListener('click',()=>{const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o);btn.textContent=o?'×':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;btn.textContent='☰';btn.setAttribute('aria-expanded','false')}));
+const reveals=document.querySelectorAll('.reveal');const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.16});reveals.forEach(el=>rio.observe(el));
+const navs=[...document.querySelectorAll('.side-nav a')];const chapObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navs.forEach(n=>n.classList.toggle('active',n.dataset.target===e.target.dataset.chapter))}}),{threshold:.55});document.querySelectorAll('[data-chapter]').forEach(s=>chapObs.observe(s));
+if(!reduce){
+  const scenes=[...document.querySelectorAll('.scene')];addEventListener('scroll',()=>{const mid=innerHeight*.5;scenes.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const p=(mid-(r.top+r.height/2))/r.height;const m=s.querySelector('.scene-media');if(m)m.style.transform=`translateY(${p*5}%) scale(1.06)`}})},{passive:true});
+}
+document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formOutput').textContent='Demo listo. Conectar WhatsApp/correo antes de publicar.'});
+document.getElementById('whatsappFooter').addEventListener('click',e=>{e.preventDefault();document.getElementById('contacto').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+</script>
+</body></html>
